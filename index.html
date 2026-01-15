@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Hellen 💖</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #2b0015, #0d0d0d);
+      color: #fff;
+      font-family: 'Caveat', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 90%;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 6vw;
+      color: #ff4d8d;
+      min-height: 12vh;
+    }
+
+    p {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2vw;
+      line-height: 1.4;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .botoes {
+      margin-top: 40px;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    button {
+      font-family: 'Caveat', cursive;
+      font-size: 4vw;
+      padding: 12px 28px;
+      margin: 0 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    #sim {
+      background: #ff2f92;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255, 47, 146, 0.6);
+    }
+
+    #sim:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 25px rgba(255, 47, 146, 0.9);
+    }
+
+    #nao {
+      background: transparent;
+      color: #aaa;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 28px;
+      pointer-events: none;
+      animation: floatUp 3s ease forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-250px) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (min-width: 1200px) {
+      h1 { font-size: 64px; }
+      p { font-size: 36px; }
+      button { font-size: 34px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 id="titulo"></h1>
+
+    <p id="texto1">Hellen, desde que você entrou na minha vida, tudo ganhou mais cor e mais sentido.</p>
+    <p id="texto2">Seu sorriso acalma meus dias, seu abraço é onde eu quero estar.</p>
+    <p id="texto3">Não é sobre pressa… é sobre vontade de escolher você todos os dias.</p>
+
+    <div class="botoes">
+      <button id="sim">Sim, eu aceito 💖</button>
+      <button id="nao">Ainda não</button>
+    </div>
+  </div>
+
+  <script>
+    const titulo = document.getElementById('titulo');
+    const textos = [
+      document.getElementById('texto1'),
+      document.getElementById('texto2'),
+      document.getElementById('texto3')
+    ];
+    const botoes = document.querySelector('.botoes');
+    const sim = document.getElementById('sim');
+    const nao = document.getElementById('nao');
+
+    const pergunta = "Hellen, quer namorar comigo?";
+    let i = 0;
+
+    function escreverTitulo() {
+      if (i < pergunta.length) {
+        titulo.innerHTML += pergunta.charAt(i);
+        i++;
+        setTimeout(escreverTitulo, 120);
+      } else {
+        mostrarTextos();
+      }
+    }
+
+    function mostrarTextos() {
+      textos.forEach((p, index) => {
+        setTimeout(() => {
+          p.style.opacity = 1;
+        }, 1500 + index * 1500);
+      });
+
+      setTimeout(() => {
+        botoes.style.opacity = 1;
+      }, 6500);
+    }
+
+    function criarCoracao(x, y) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '💖';
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    function chuvaDeCoracoes() {
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          criarCoracao(
+            Math.random() * window.innerWidth,
+            window.innerHeight - 50
+          );
+        }, i * 100);
+      }
+    }
+
+    sim.addEventListener('click', () => {
+      chuvaDeCoracoes();
+      titulo.innerHTML = "Hellen, você acabou de me fazer muito feliz 💘";
+      botoes.style.display = 'none';
+    });
+
+    nao.addEventListener('mouseover', () => {
+      nao.style.position = 'absolute';
+      nao.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+      nao.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    });
+
+    window.onload = () => {
+      setTimeout(escreverTitulo, 500);
+    };
+  </script>
+</body>
+</html>
